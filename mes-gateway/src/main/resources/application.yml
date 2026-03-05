@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: mes-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: manufacturing
+          uri: lb://mes-manufacturing-service
+          predicates:
+            - Path=/api/manufacturing/**
+          filters:
+            - StripPrefix=2
+        - id: quality
+          uri: lb://mes-quality-service
+          predicates:
+            - Path=/api/quality/**
+          filters:
+            - StripPrefix=2
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
